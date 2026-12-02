@@ -37,7 +37,7 @@
   theo đúng thứ tự tài liệu từng trang: gioi-thieu (h3→h2, h4→h3), lien-he
   (h4→h2, h3→h2), suc-khoe (tiêu đề nhóm h3→h2, tiêu đề bài giữ h3), dich-vu
   (tên dịch vụ h3→h2), tai-lieu (tên tài liệu h3→h2, hộp cuối trang h4→h3),
-  thong-bao (dòng trạng thái trống h3→h2), thu-vien (tên mục h3→h2).
+  thong-bao (dòng trạng thái trống h3→h2), thu-vien (tên mục h3→h2). Riêng hộp cuối trang tai-lieu để h2 (không phải h3) vì khi danh sách tài liệu trống, hộp này là tiêu đề nội dung đầu tiên sau h1.
 
 ### 3. Tương phản màu (color-contrast, chuẩn AA: chữ thường ≥ 4.5)
 - Màu của hệ thiết kế Trạm đều đạt (đã tính: --gray-500 #5A6E65 trên trắng 5.45;

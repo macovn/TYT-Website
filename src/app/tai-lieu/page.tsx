@@ -113,7 +113,7 @@ export default function DocumentsPage() {
                 <Info className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="font-bold text-gray-800 mb-2">Bạn không tìm thấy tài liệu cần thiết?</h3>
+                <h2 className="font-bold text-gray-800 mb-2">Bạn không tìm thấy tài liệu cần thiết?</h2>
                 <p className="text-sm text-gray-600 leading-relaxed">
                   Nếu bạn cần các biểu mẫu hoặc văn bản hướng dẫn khác không có trong danh sách trên, vui lòng liên hệ trực tiếp với Trạm Y tế để được hỗ trợ cung cấp.
                 </p>
