@@ -21,11 +21,11 @@ export default function AboutPage() {
             <div>
               <div className="flex items-center gap-3 mb-4 text-[var(--primary)]">
                 <Building2 className="w-6 h-6" />
-                <h3 className="text-2xl font-bold">Giới thiệu Trạm Y tế Cái Bầu</h3>
+                <h2 className="text-2xl font-bold">Giới thiệu Trạm Y tế Cái Bầu</h2>
               </div>
               <div className="space-y-4 text-[var(--gray-600)] leading-relaxed">
                 <p>
-                  Trạm Y tế Cái Bầu là cơ sở y tế cấp cơ sở thuộc hệ thống y tế nhà nước, trực thuộc Ủy ban nhân dân Đặc khu Vân Đồn, thành phố Quảng Ninh. Trạm được thành lập và đi vào hoạt động từ ngày 01 tháng 11 năm 2025 trên cơ sở tách Khối Dự phòng - Dân số và các Trạm Y tế thuộc nội đảo Cái Bầu từ Trung tâm Y tế đặc khu Vân Đồn nhằm cung cấp dịch vụ chăm sóc sức khỏe ban đầu cho người dân trên địa bàn Đặc khu Vân Đồn.
+                  Trạm Y tế Cái Bầu là cơ sở y tế cấp cơ sở thuộc hệ thống y tế nhà nước, trực thuộc Ủy ban nhân dân Đặc khu Vân Đồn, thành phố Quảng Ninh. Trạm được thành lập và đi vào hoạt động từ ngày 01 tháng 11 năm 2026 trên cơ sở tách Khối Dự phòng - Dân số và các Trạm Y tế thuộc nội đảo Cái Bầu từ Trung tâm Y tế đặc khu Vân Đồn nhằm cung cấp dịch vụ chăm sóc sức khỏe ban đầu cho người dân trên địa bàn Đặc khu Vân Đồn.
                 </p>
                 <p>
                   Với đội ngũ 60+ cán bộ y tế có chuyên môn, Trạm phục vụ trên 10.000 hộ dân với hơn 42.000 nhân khẩu. Trạm hoạt động theo nguyên tắc công bằng, hiệu quả và phát triển, lấy người dân làm trung tâm phục vụ.
@@ -35,7 +35,7 @@ export default function AboutPage() {
               <div className="mt-10">
                 <div className="flex items-center gap-3 mb-6 text-[var(--primary)]">
                   <ClipboardList className="w-6 h-6" />
-                  <h3 className="text-2xl font-bold">Chức năng nhiệm vụ</h3>
+                  <h2 className="text-2xl font-bold">Chức năng nhiệm vụ</h2>
                 </div>
                 <div className="grid gap-3">
                   {[
@@ -59,9 +59,9 @@ export default function AboutPage() {
 
             <div className="space-y-6">
               <div className="bg-white rounded-[var(--radius-lg)] p-6 shadow-[var(--shadow)] border border-[var(--gray-100)]">
-                <h4 className="text-lg font-bold text-[var(--gray-800)] mb-4 flex items-center gap-2">
+                <h3 className="text-lg font-bold text-[var(--gray-800)] mb-4 flex items-center gap-2">
                   <Info className="w-5 h-5 text-[var(--primary)]" /> Thông tin cơ bản
-                </h4>
+                </h3>
                 <div className="divide-y divide-[var(--gray-100)]">
                   {[
                     { label: "Tên đơn vị", value: "Trạm Y tế Cái Bầu" },
@@ -80,9 +80,9 @@ export default function AboutPage() {
               </div>
 
               <div className="bg-white rounded-[var(--radius-lg)] p-6 shadow-[var(--shadow)] border border-[var(--gray-100)]">
-                <h4 className="text-lg font-bold text-[var(--gray-800)] mb-4 flex items-center gap-2">
+                <h3 className="text-lg font-bold text-[var(--gray-800)] mb-4 flex items-center gap-2">
                   <Clock className="w-5 h-5 text-[var(--primary)]" /> Lịch hoạt động
-                </h4>
+                </h3>
                 <div className="divide-y divide-[var(--gray-100)]">
                   {[
                     { label: "Thứ 2 – Thứ 6", value: "7:30 – 16:30" },

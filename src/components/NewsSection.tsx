@@ -87,7 +87,7 @@ export default function NewsSection() {
                   >
                     Đọc tiếp <ArrowRight className="w-4 h-4" />
                   </Link>
-                  <button className="text-[12px] font-bold text-[var(--gray-400)]">
+                  <button className="text-[12px] font-bold text-[var(--gray-500)]">
                     {expandedId === featuredPost.id ? 'Thu gọn' : 'Xem nhanh'}
                   </button>
                 </div>
@@ -141,7 +141,7 @@ export default function NewsSection() {
                       >
                         Đọc toàn bộ →
                       </Link>
-                      <button className="text-[11px] text-gray-400 font-bold uppercase">Thu gọn</button>
+                      <button className="text-[11px] text-[var(--gray-500)] font-bold uppercase">Thu gọn</button>
                     </div>
                   </div>
                 )}

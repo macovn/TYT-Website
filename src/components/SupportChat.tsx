@@ -201,7 +201,7 @@ export default function SupportChat() {
               <Send className="w-5 h-5" />
             </button>
           </form>
-          <p className="px-3 pb-2.5 text-[11px] text-gray-400 text-center bg-white shrink-0">
+          <p className="px-3 pb-2.5 text-[11px] text-[var(--gray-500)] text-center bg-white shrink-0">
             Thông tin An cung cấp chỉ để tham khảo, không thay thế việc khám bệnh trực tiếp tại Trạm.
           </p>
         </div>

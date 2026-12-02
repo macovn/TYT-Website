@@ -56,7 +56,7 @@ export default function HealthPage() {
                 <div className={`w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4 ${cat.color}`}>
                   {cat.icon}
                 </div>
-                <h3 className="text-[13px] font-bold text-[var(--gray-800)] leading-tight group-hover:text-[var(--primary)] transition-colors">{cat.name}</h3>
+                <h2 className="text-[13px] font-bold text-[var(--gray-800)] leading-tight group-hover:text-[var(--primary)] transition-colors">{cat.name}</h2>
               </Link>
             ))}
           </div>

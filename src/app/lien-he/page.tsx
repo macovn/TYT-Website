@@ -67,7 +67,7 @@ export default function ContactPage() {
                       {item.icon}
                     </div>
                     <div>
-                      <h4 className="text-[13px] text-[var(--gray-500)] font-bold uppercase mb-1">{item.label}</h4>
+                      <h2 className="text-[13px] text-[var(--gray-500)] font-bold uppercase mb-1">{item.label}</h2>
                       <p className={`text-[15px] font-bold ${item.highlight ? 'text-[var(--red)] text-xl' : 'text-[var(--gray-800)]'}`}>
                         {item.value}
                       </p>
@@ -93,9 +93,9 @@ export default function ContactPage() {
             </div>
 
             <div className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow)] border border-[var(--gray-100)] p-8">
-              <h3 className="text-2xl font-bold text-[var(--gray-800)] mb-6 flex items-center gap-3">
+              <h2 className="text-2xl font-bold text-[var(--gray-800)] mb-6 flex items-center gap-3">
                 <Send className="w-6 h-6 text-[var(--primary)]" /> Gửi tin nhắn cho chúng tôi
-              </h3>
+              </h2>
               
               {success && (
                 <div className="bg-[var(--green-light)] text-[var(--green)] p-4 rounded-lg mb-6 font-bold text-sm">

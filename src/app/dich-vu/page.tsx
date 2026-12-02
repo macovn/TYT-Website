@@ -65,7 +65,7 @@ export default function ServicesPage() {
                     {service.icon}
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-[var(--gray-800)] mb-2">{service.name}</h3>
+                    <h2 className="text-xl font-bold text-[var(--gray-800)] mb-2">{service.name}</h2>
                   </div>
                 </div>
                 <p className="text-[14.5px] text-[var(--gray-600)] leading-relaxed mb-6">
