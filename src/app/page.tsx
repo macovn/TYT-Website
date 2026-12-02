@@ -106,7 +106,7 @@ export default function Home() {
               ))}
             </div>
           ) : (
-            <div className="text-center py-10 text-gray-400">Đang cập nhật danh sách cán bộ...</div>
+            <div className="text-center py-10 text-[var(--gray-500)]">Đang cập nhật danh sách cán bộ...</div>
           )}
         </div>
       </section>

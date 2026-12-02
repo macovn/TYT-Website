@@ -97,6 +97,7 @@ export default function Header() {
           </nav>
 
           <button 
+            aria-label="Mở menu"
             className="lg:hidden p-1.5 text-[var(--primary)] hover:bg-[var(--primary-light)] rounded-lg transition-colors"
             onClick={() => setIsMenuOpen(true)}
           >
@@ -111,8 +112,8 @@ export default function Header() {
         isMenuOpen ? "translate-x-0" : "translate-x-full"
       )}>
         <div className="flex items-center justify-between p-4 bg-[var(--primary-dark)] text-white">
-          <h3 className="text-base font-bold uppercase">Trạm Y tế Cái Bầu</h3>
-          <button onClick={() => setIsMenuOpen(false)}>
+          <p className="text-base font-bold uppercase">Trạm Y tế Cái Bầu</p>
+          <button aria-label="Đóng menu" onClick={() => setIsMenuOpen(false)}>
             <X className="w-6 h-6" />
           </button>
         </div>

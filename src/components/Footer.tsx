@@ -15,8 +15,8 @@ export default function Footer() {
                 <Image src="/images/logo-tram.svg" alt="Logo Trạm Y tế Cái Bầu" fill className="object-contain" />
               </div>
               <div>
-                <h3 className="text-base font-extrabold text-white leading-tight">TRẠM Y TẾ CÁI BẦU</h3>
-                <p className="text-[12px] opacity-60">Đặc khu Vân Đồn – Quảng Ninh</p>
+                <p className="text-base font-extrabold text-white leading-tight">TRẠM Y TẾ CÁI BẦU</p>
+                <p className="text-[12px]">Đặc khu Vân Đồn – Quảng Ninh</p>
               </div>
             </div>
             <ul className="text-[13px] space-y-2">
@@ -40,7 +40,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-sm font-bold text-white mb-4 pb-2.5 border-b-2 border-[var(--primary)] inline-block">Tin tức & Thông báo</h4>
+            <h2 className="text-sm font-bold text-white mb-4 pb-2.5 border-b-2 border-[var(--primary)] inline-block">Tin tức & Thông báo</h2>
             <ul className="text-[13px] space-y-2">
               <li><Link href="/tin-tuc" className="hover:text-[#9FD8C9] transition-colors flex items-center gap-1.5 before:content-['›'] before:text-[var(--primary)]">Tin tức hoạt động</Link></li>
               <li><Link href="/thong-bao" className="hover:text-[#9FD8C9] transition-colors flex items-center gap-1.5 before:content-['›'] before:text-[var(--primary)]">Thông báo</Link></li>
@@ -49,7 +49,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-sm font-bold text-white mb-4 pb-2.5 border-b-2 border-[var(--primary)] inline-block">Dịch vụ & Tài liệu</h4>
+            <h2 className="text-sm font-bold text-white mb-4 pb-2.5 border-b-2 border-[var(--primary)] inline-block">Dịch vụ & Tài liệu</h2>
             <ul className="text-[13px] space-y-2">
               <li><Link href="/dich-vu-y-te" className="hover:text-[#9FD8C9] transition-colors flex items-center gap-1.5 before:content-['›'] before:text-[var(--primary)]">Dịch vụ y tế</Link></li>
               <li><Link href="/tai-lieu" className="hover:text-[#9FD8C9] transition-colors flex items-center gap-1.5 before:content-['›'] before:text-[var(--primary)]">Tài liệu y tế</Link></li>
@@ -59,7 +59,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-sm font-bold text-white mb-4 pb-2.5 border-b-2 border-[var(--primary)] inline-block">Thông tin khác</h4>
+            <h2 className="text-sm font-bold text-white mb-4 pb-2.5 border-b-2 border-[var(--primary)] inline-block">Thông tin khác</h2>
             <ul className="text-[13px] space-y-2">
               <li><Link href="/gioi-thieu/gioi-thieu-tram" className="hover:text-[#9FD8C9] transition-colors flex items-center gap-1.5 before:content-['›'] before:text-[var(--primary)]">Giới thiệu trạm</Link></li>
               <li><Link href="/lien-he" className="hover:text-[#9FD8C9] transition-colors flex items-center gap-1.5 before:content-['›'] before:text-[var(--primary)]">Liên hệ</Link></li>
@@ -68,7 +68,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="text-sm font-bold text-white mb-4 pb-2.5 border-b-2 border-[var(--primary)] inline-block">Mạng xã hội</h4>
+            <h2 className="text-sm font-bold text-white mb-4 pb-2.5 border-b-2 border-[var(--primary)] inline-block">Mạng xã hội</h2>
             <div className="flex items-center gap-2.5">
               <a
                 href="https://www.facebook.com/tramytecaibau"

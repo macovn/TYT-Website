@@ -96,7 +96,7 @@ export default function GalleryPage() {
                     </div>
                   </div>
                   <div className="p-4">
-                    <h3 className="font-bold text-gray-800 text-sm line-clamp-1 group-hover:text-[var(--primary)] transition-colors">{item.title}</h3>
+                    <h2 className="font-bold text-gray-800 text-sm line-clamp-1 group-hover:text-[var(--primary)] transition-colors">{item.title}</h2>
                   </div>
                 </div>
               ))}

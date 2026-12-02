@@ -148,9 +148,9 @@ export default function NewsPage() {
                           <Eye className="w-3 h-3" /> {post.views} lượt xem
                         </span>
                       </div>
-                      <h3 className="text-xl font-bold text-[var(--gray-800)] leading-tight mb-3 line-clamp-2">
+                      <h2 className="text-xl font-bold text-[var(--gray-800)] leading-tight mb-3 line-clamp-2">
                         {post.title}
-                      </h3>
+                      </h2>
                       <div className={`text-[14px] text-[var(--gray-500)] leading-relaxed mb-4 ${expandedId === post.id ? '' : 'line-clamp-3'}`}>
                         {expandedId === post.id ? (
                           <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(post.content) }} className="prose prose-sm max-w-none" />
@@ -167,7 +167,7 @@ export default function NewsPage() {
                         >
                           Xem bài viết đầy đủ <ChevronRight className="w-4 h-4" />
                         </Link>
-                        <button className="text-[12px] font-bold text-[var(--gray-400)] hover:text-[var(--primary)] uppercase tracking-wider">
+                        <button className="text-[12px] font-bold text-[var(--gray-500)] hover:text-[var(--primary)] uppercase tracking-wider">
                           {expandedId === post.id ? 'Thu gọn' : 'Xem nhanh'}
                         </button>
                       </div>
@@ -191,7 +191,7 @@ export default function NewsPage() {
                   </button>
                   {pageWindow(page, totalPages).map((item, idx) =>
                     item === 'dots' ? (
-                      <span key={`dots-${idx}`} className="w-8 text-center text-[var(--gray-400)] font-bold">…</span>
+                      <span key={`dots-${idx}`} className="w-8 text-center text-[var(--gray-500)] font-bold">…</span>
                     ) : item === page ? (
                       <button key={item} className="w-10 h-10 rounded-lg bg-[var(--primary)] text-white font-bold">{item}</button>
                     ) : (
@@ -218,13 +218,13 @@ export default function NewsPage() {
 
             <div className="space-y-6">
               <div className="bg-white rounded-[var(--radius-lg)] p-6 shadow-[var(--shadow)]">
-                <h3 className="text-lg font-bold text-[var(--gray-800)] mb-4 pb-2 border-b-2 border-[var(--primary)] inline-block">Danh mục</h3>
+                <h2 className="text-lg font-bold text-[var(--gray-800)] mb-4 pb-2 border-b-2 border-[var(--primary)] inline-block">Danh mục</h2>
                 <ul className="space-y-2">
                   {categories.map((cat) => (
                     <li key={cat.id} className="border-b border-[var(--gray-50)] last:border-0">
                       <Link href={`/tin-tuc?cat=${cat.slug}`} className="flex items-center justify-between py-2 text-[14px] text-[var(--gray-700)] hover:text-[var(--primary)] transition-colors">
                         <span className="flex items-center gap-2"><ChevronRight className="w-3 h-3 text-[var(--primary)]" /> {cat.name}</span>
-                        <span className="text-[12px] text-[var(--gray-400)] font-medium">(12)</span>
+                        <span className="text-[12px] text-[var(--gray-500)] font-medium">(12)</span>
                       </Link>
                     </li>
                   ))}
@@ -232,7 +232,7 @@ export default function NewsPage() {
               </div>
 
               <div className="bg-white rounded-[var(--radius-lg)] p-6 shadow-[var(--shadow)]">
-                <h3 className="text-lg font-bold text-[var(--gray-800)] mb-4 pb-2 border-b-2 border-[var(--primary)] inline-block">Bài viết xem nhiều</h3>
+                <h2 className="text-lg font-bold text-[var(--gray-800)] mb-4 pb-2 border-b-2 border-[var(--primary)] inline-block">Bài viết xem nhiều</h2>
                 <ul className="space-y-4">
                   {sidebarPosts.map((post, i) => (
                     <li key={post.id} className="flex gap-3 items-start group">
@@ -248,7 +248,7 @@ export default function NewsPage() {
               </div>
 
               <div className="bg-[var(--primary)] rounded-[var(--radius-lg)] p-6 text-white shadow-[var(--shadow)]">
-                <h3 className="text-lg font-bold mb-4 pb-2 border-b-2 border-white/50 inline-block">Hỗ trợ khẩn cấp</h3>
+                <h2 className="text-lg font-bold mb-4 pb-2 border-b-2 border-white/50 inline-block">Hỗ trợ khẩn cấp</h2>
                 <p className="text-[13px] text-[#E3F2EC] mb-4 leading-relaxed">Cần tư vấn y tế hoặc cấp cứu? Liên hệ ngay với chúng tôi.</p>
                 <div className="text-2xl font-extrabold text-white mb-2 flex items-center gap-2">
                   <Phone className="w-6 h-6" /> 0203.3822.115

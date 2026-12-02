@@ -108,7 +108,7 @@ export default function AnnouncementsPage() {
                     <div className="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mb-4">
                       <AlertCircle className="text-gray-300" size={40} />
                     </div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-2">Không tìm thấy thông báo</h3>
+                    <h2 className="text-xl font-bold text-gray-900 mb-2">Không tìm thấy thông báo</h2>
                     <p className="text-gray-500 max-w-md">
                       Hiện tại chưa có thông báo nào phù hợp với tìm kiếm của bạn. Vui lòng thử lại với từ khóa khác.
                     </p>

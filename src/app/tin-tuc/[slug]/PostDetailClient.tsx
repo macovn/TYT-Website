@@ -147,21 +147,21 @@ export default function PostDetailClient({ slug }: PostDetailClientProps) {
           {/* Sidebar */}
           <div className="space-y-6">
             <div className="bg-white rounded-3xl p-6 shadow-lg border border-gray-100">
-              <h3 className="text-lg font-bold text-gray-800 mb-4 pb-2 border-b-2 border-[var(--primary)] inline-block">Bài viết liên quan</h3>
+              <h2 className="text-lg font-bold text-gray-800 mb-4 pb-2 border-b-2 border-[var(--primary)] inline-block">Bài viết liên quan</h2>
               <div className="space-y-4">
                 {relatedPosts.map((p) => (
                   <Link key={p.id} href={`/tin-tuc/${p.id}`} className="group block">
-                    <h4 className="text-sm font-bold text-gray-700 group-hover:text-[var(--primary)] transition-colors line-clamp-2 mb-1">
+                    <h3 className="text-sm font-bold text-gray-700 group-hover:text-[var(--primary)] transition-colors line-clamp-2 mb-1">
                       {p.title}
-                    </h4>
-                    <span className="text-xs text-gray-400">{new Date(p.created_at).toLocaleDateString('vi-VN')}</span>
+                    </h3>
+                    <span className="text-xs text-[var(--gray-500)]">{new Date(p.created_at).toLocaleDateString('vi-VN')}</span>
                   </Link>
                 ))}
               </div>
             </div>
 
             <div className="bg-gradient-to-br from-[var(--primary)] to-[var(--primary-dark)] rounded-3xl p-6 text-white shadow-xl">
-              <h3 className="text-lg font-bold mb-4">Bạn cần hỗ trợ?</h3>
+              <h2 className="text-lg font-bold mb-4">Bạn cần hỗ trợ?</h2>
               <p className="text-sm opacity-90 mb-6 leading-relaxed">Đội ngũ y bác sĩ của chúng tôi luôn sẵn sàng giải đáp mọi thắc mắc của bạn.</p>
               <Link href="/lien-he" className="block w-full bg-white text-[var(--primary)] text-center py-3 rounded-xl font-bold hover:bg-[var(--accent)] hover:text-white transition-all">
                 Liên hệ ngay
