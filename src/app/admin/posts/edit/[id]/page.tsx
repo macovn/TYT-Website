@@ -11,6 +11,12 @@ import type { EditorRef } from '@/components/Editor';
 
 const Editor = dynamic(() => import('@/components/Editor'), { ssr: false });
 
+// Giá trị cho ô chọn ngày giờ (datetime-local) theo giờ máy người đăng
+function toDateTimeLocalValue(date: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
 export default function EditPostPage() {
   const params = useParams();
   const id = params.id as string;
@@ -23,6 +29,7 @@ export default function EditPostPage() {
     status: 'published'
   });
   const [youtubeUrl, setYoutubeUrl] = useState('');
+  const [publishedAt, setPublishedAt] = useState('');
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState('');
@@ -54,6 +61,9 @@ export default function EditPostPage() {
         content: data.content,
         status: data.status
       });
+      if (data.created_at) {
+        setPublishedAt(toDateTimeLocalValue(new Date(data.created_at)));
+      }
     }
     setLoading(false);
   }, [id]);
@@ -114,7 +124,9 @@ export default function EditPostPage() {
           title: formData.title,
           content: formData.content,
           thumbnail,
-          status: formData.status
+          status: formData.status,
+          // Ngày giờ đăng do người sửa chọn; để trống thì giữ nguyên ngày đăng cũ
+          ...(publishedAt ? { created_at: new Date(publishedAt).toISOString() } : {})
         })
         .eq('id', id);
 
@@ -217,6 +229,17 @@ export default function EditPostPage() {
                   content={formData.content}
                   onChange={(html) => setFormData({...formData, content: html})}
                 />
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-sm font-bold text-[var(--gray-700)] uppercase tracking-wider">Ngày giờ đăng</label>
+                <input
+                  type="datetime-local"
+                  value={publishedAt}
+                  onChange={(e) => setPublishedAt(e.target.value)}
+                  className="w-full bg-[var(--gray-50)] border border-[var(--gray-200)] rounded-xl px-4 py-3 text-base focus:outline-none focus:border-[var(--primary)] transition-all"
+                />
+                <p className="text-xs text-[var(--gray-500)]">Ngày giờ bài hiển thị trên trang tin tức. Để nguyên nếu không đổi ngày đăng.</p>
               </div>
 
               <div className="flex gap-4 pt-4">
