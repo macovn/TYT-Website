@@ -29,6 +29,12 @@ import { extractFirstImage } from '@/lib/utils';
 
 const Editor = dynamic(() => import('@/components/Editor'), { ssr: false });
 
+// Giá trị cho ô chọn ngày giờ (datetime-local) theo giờ máy người đăng
+function toDateTimeLocalValue(date: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
 export default function AdminDashboard() {
   const [session, setSession] = useState<any>(null);
   const [role, setRole] = useState<string | null>(null);
@@ -50,6 +56,7 @@ export default function AdminDashboard() {
   const [isAddingUser, setIsAddingUser] = useState(false);
   const [userToDelete, setUserToDelete] = useState<any>(null);
   const [newPost, setNewPost] = useState({ title: '', content: '', category: 'news' });
+  const [publishedAt, setPublishedAt] = useState('');
   const [newUser, setNewUser] = useState({ email: '', password: '', role: 'editor' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const router = useRouter();
@@ -287,7 +294,9 @@ export default function AdminDashboard() {
             content: newPost.content,
             category: newPost.category,
             thumbnail,
-            status: 'published'
+            status: 'published',
+            // Ngày giờ đăng do người đăng chọn; để trống thì cơ sở dữ liệu lấy thời điểm hiện tại
+            ...(publishedAt ? { created_at: new Date(publishedAt).toISOString() } : {})
           }
         ])
         .select();
@@ -567,8 +576,18 @@ export default function AdminDashboard() {
                       onChange={(html) => setNewPost({...newPost, content: html})}
                     />
                   </div>
+                  <div className="space-y-2">
+                    <label className="text-sm font-bold text-gray-700">Ngày giờ đăng</label>
+                    <input
+                      type="datetime-local"
+                      value={publishedAt}
+                      onChange={(e) => setPublishedAt(e.target.value)}
+                      className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[var(--primary)] transition-all"
+                    />
+                    <p className="text-xs text-gray-500">Để nguyên nếu đăng ngay. Chọn ngày giờ khác nếu muốn bài hiển thị theo thời điểm đó.</p>
+                  </div>
                   <div className="flex gap-3 pt-4">
-                    <button 
+                    <button
                       type="button"
                       onClick={() => setIsAddingPost(false)}
                       className="flex-1 bg-gray-100 text-gray-600 font-bold py-3 rounded-xl hover:bg-gray-200 transition-all"
@@ -737,7 +756,7 @@ export default function AdminDashboard() {
                 <div className="p-6 border-b border-gray-100 flex items-center justify-between">
                   <h3 className="font-bold text-gray-800">Bài viết gần đây</h3>
                   <button 
-                    onClick={() => setIsAddingPost(true)}
+                    onClick={() => { setPublishedAt(toDateTimeLocalValue(new Date())); setIsAddingPost(true); }}
                     className="bg-[var(--primary)] text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2"
                   >
                     <Plus className="w-4 h-4" /> Thêm mới
@@ -797,7 +816,7 @@ export default function AdminDashboard() {
               <div className="p-6 border-b border-gray-100 flex items-center justify-between">
                 <h3 className="font-bold text-gray-800">Tất cả bài viết</h3>
                 <button 
-                  onClick={() => setIsAddingPost(true)}
+                  onClick={() => { setPublishedAt(toDateTimeLocalValue(new Date())); setIsAddingPost(true); }}
                   className="bg-[var(--primary)] text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2"
                 >
                   <Plus className="w-4 h-4" /> Thêm mới
