@@ -6,6 +6,12 @@ import { supabase } from '@/lib/supabase';
 import dynamic from 'next/dynamic';
 
 const Editor = dynamic(() => import('@/components/Editor'), { ssr: false });
+
+// Giá trị cho ô chọn ngày giờ (datetime-local) theo giờ máy người đăng
+function toDateTimeLocalValue(date: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
 import { Newspaper, Send, PlusCircle, Trash2, Edit, Eye, Youtube, Plus } from 'lucide-react';
 import Link from 'next/link';
 import type { EditorRef } from '@/components/Editor';
@@ -20,6 +26,7 @@ export default function AdminPage() {
     status: 'published'
   });
   const [youtubeUrl, setYoutubeUrl] = useState('');
+  const [publishedAt, setPublishedAt] = useState('');
   const [loading, setLoading] = useState(false);
   const [fetching, setFetching] = useState(true);
   const [message, setMessage] = useState('');
@@ -33,6 +40,10 @@ export default function AdminPage() {
       setYoutubeUrl('');
     }
   };
+
+  useEffect(() => {
+    setPublishedAt(toDateTimeLocalValue(new Date()));
+  }, []);
 
   useEffect(() => {
     async function checkAuth() {
@@ -101,7 +112,9 @@ export default function AdminPage() {
           {
             title: formData.title,
             content: formData.content,
-            status: formData.status
+            status: formData.status,
+            // Ngày giờ đăng do người đăng chọn; để trống thì cơ sở dữ liệu lấy thời điểm hiện tại
+            ...(publishedAt ? { created_at: new Date(publishedAt).toISOString() } : {})
           }
         ])
         .select();
@@ -112,6 +125,7 @@ export default function AdminPage() {
       if (!error) {
         setMessage('Đã tạo bài viết thành công!');
         setFormData({ title: '', content: '', status: 'published' });
+        setPublishedAt(toDateTimeLocalValue(new Date()));
         fetchPosts(); // Reload list
       } else {
         console.error('Supabase Insert Error (posts):', error);
@@ -296,7 +310,18 @@ export default function AdminPage() {
                     />
                   </div>
 
-                  <button 
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-bold text-[var(--gray-700)] uppercase tracking-wider">Ngày giờ đăng</label>
+                    <input
+                      type="datetime-local"
+                      value={publishedAt}
+                      onChange={(e) => setPublishedAt(e.target.value)}
+                      className="w-full bg-[var(--gray-50)] border border-[var(--gray-200)] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[var(--primary)] transition-all"
+                    />
+                    <p className="text-[11px] text-[var(--gray-500)]">Để nguyên nếu đăng ngay. Chọn ngày giờ khác nếu muốn bài hiển thị theo thời điểm đó.</p>
+                  </div>
+
+                  <button
                     type="submit"
                     disabled={loading}
                     className="w-full bg-[var(--primary)] text-white font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 hover:bg-[var(--primary-dark)] transition-all disabled:opacity-50 shadow-lg text-sm"
